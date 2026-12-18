@@ -121,7 +121,6 @@
   authors = sanitize-authors(authors)
   (header, footer) = sanitize-header-footer(header, footer)
 
-
   // Journal style handling
   // **********************
 
@@ -158,14 +157,12 @@
   set page(..if paper != auto { (paper: paper) })
   set page(..if twocolumn != auto { (columns: if twocolumn { 2 } else { 1 }) })
 
-
   // Draft utilities
   // ***************
 
   show: as-draft.with(
     show-line-numbers: show-line-numbers,
   )
-
 
   // Footnotes
   // *********
@@ -202,7 +199,6 @@
 
   set footnote.entry(separator: line(length: 15%, stroke: 0.5pt))
 
-
   // Header and footer
   // *****************
 
@@ -234,7 +230,6 @@
     footer.center
   })
 
-
   // Frontmatter with title, author list and abstract
   // ************************************************
 
@@ -251,7 +246,6 @@
 
     show std.title: set block(below: style.var.title-spacing)
     std.title(title)
-
 
     // Author list
 
@@ -367,7 +361,6 @@
       }
     }
 
-
     // Dates
     if date != none {
       v(style.var.date-spacing)
@@ -398,7 +391,6 @@
     v(style.var.frontmatter-spacing)
   })
 
-
   // Footnotes
   // *********
 
@@ -426,7 +418,6 @@
       }
     }),
   )
-
 
   // Spacings
   // ********
@@ -459,10 +450,8 @@
 
   show math.equation.where(block: true): set block(above: 15pt, below: 14pt)
 
-
   // Content
   // *******
-
 
   show figure.caption: set par(first-line-indent: 0em, justify: true)
   show figure.caption: it => layout(size => context {
@@ -473,7 +462,6 @@
     it
   })
 
-
   show math.equation: it => {
     // automaticaly hide equation number if no label attached
     if it.block and not it.has("label") and it.numbering != none [
@@ -483,7 +471,6 @@
       it
     }
   }
-
 
   // Bibliography
   // ************
@@ -527,7 +514,6 @@
     it
   }
 
-
   content
 }
 
@@ -552,17 +538,23 @@
     stroke: (x, y) => {
       if y == 0 {
         (top: 0.08em, bottom: if header.y == top { 0.05em })
-      } else if y > 1 { (top: 0em, bottom: 0.08em) }
+      } else if y > 1 {
+        (top: 0em, bottom: 0.08em)
+      }
     },
   )
   for (key, value) in contents.named() {
     args.insert(key, value)
   }
 
-  show table.cell.where(y: 0): it => if header.y == top { strong(it) } else {
+  show table.cell.where(y: 0): it => if header.y == top {
+    strong(it)
+  } else {
     it
   }
-  show table.cell.where(x: 0): it => if header.x == left { strong(it) } else {
+  show table.cell.where(x: 0): it => if header.x == left {
+    strong(it)
+  } else {
     it
   }
 
