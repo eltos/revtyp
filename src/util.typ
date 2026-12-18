@@ -29,11 +29,11 @@
 
 
 #let non-empty(value) = {
-      if type(value) == str {
-        value.trim().len() > 0
-      } else {
-        value != none
-      }
+  if type(value) == str {
+    value.trim().len() > 0
+  } else {
+    value != none
+  }
 }
 
 #let sanitize-authors(authors) = {
