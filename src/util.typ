@@ -26,6 +26,16 @@
   (header, footer)
 }
 
+
+
+#let non-empty(value) = {
+  if type(value) == str {
+    value.trim().len() > 0
+  } else {
+    value != none
+  }
+}
+
 #let sanitize-authors(authors) = {
   // allow passing a single author
   if type(authors) == dictionary { authors = (authors,) }
@@ -50,11 +60,14 @@
     if type(a.affiliation) == str {
       a.insert("affiliation", (a.remove("affiliation"),))
     }
+    a.affiliation = a.affiliation.filter(non-empty)
     // trim whitespaces (but allow manual linebreak)
     if "name" in a.keys() {
       if a.name.starts-with("\n") { a.insert("prebreak", true) }
       a.insert("name", a.name.trim())
     }
+    // keep only non-empty values
+    a = a.filter(non-empty)
     a
   })
 

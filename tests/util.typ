@@ -10,7 +10,7 @@
     authors: (
       (name: "C. Author", at: "uni", email: "mail@example.com"),
       (name: "P. Coauthor", at: ("uni", "third"), orcid: "0000-0000-0000-0000"),
-      (name: "J. Cockcroft", at: ("INP", "third")),
+      (name: "J. Cockcroft", at: ("INP", "third"), email: none),
       (
         name: "C. D. Anderson",
         at: "INP",
