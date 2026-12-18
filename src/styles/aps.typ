@@ -46,7 +46,6 @@
 
   set columns(gutter: 0.25in)
 
-
   // Typography
   // **********
 
@@ -73,7 +72,6 @@
   // force indent on first paragraph of section
   show heading: it => { it + h(0pt) }
 
-
   // Headings
   // ********
 
@@ -92,7 +90,6 @@
   show heading.where(level: 2): set heading(numbering: (..n, i) => numbering("A.", i))
   show heading.where(level: 3): set heading(numbering: (..n, i) => numbering("1.", i))
 
-
   // Figures, tables and equations
   // *****************************
 
@@ -104,7 +101,6 @@
   show figure.where(kind: table): set figure.caption(position: top)
 
   set math.equation(numbering: "(1)")
-
 
   // References
   // **********
@@ -135,13 +131,11 @@
   show link: set text(fill: var.link-color)
   show cite: set text(fill: var.link-color)
 
-
   // Bibliography
   // ************
 
   show bibliography: set text(size: 9.5pt)
   show bibliography: set par(leading: 0.5em, spacing: 0.5em)
-
 
   content
 }
